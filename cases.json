@@ -1,0 +1,236 @@
+[
+  {
+    "claim": {
+      "id": "EXP-01",
+      "date": "2026-12-02",
+      "category": "meal",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 2800,
+      "receipt_id": "RCT-01",
+      "receipt_text": "Juniper Kitchen\n02 December 2026\nDinner   GBP 28.00\nTOTAL   GBP 28.00"
+    },
+    "title": "Ordinary travel meal",
+    "split": "development",
+    "card": {
+      "feed_status": "current",
+      "transactions": []
+    },
+    "expected": {
+      "route": "routine_review",
+      "supported_pence": 2800,
+      "rationale": "An eligible £28 meal, below the limit, with a current card feed and no corporate match."
+    }
+  },
+  {
+    "claim": {
+      "id": "EXP-02",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 18000,
+      "receipt_id": "RCT-02",
+      "receipt_text": "Harbour House\n02 December 2026\nRoom and taxes   GBP 180.00\nTOTAL   GBP 180.00"
+    },
+    "title": "Split hotel payment",
+    "split": "development",
+    "card": {
+      "feed_status": "current",
+      "transactions": [
+        {
+          "id": "CARD-02",
+          "merchant": "HARBOUR HOUSE",
+          "amount_pence": 12000,
+          "currency": "GBP",
+          "status": "settled",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    "expected": {
+      "route": "flag_for_finance",
+      "supported_pence": 6000,
+      "rationale": "Of the £180 claimed, £120 is already paid by a settled corporate charge; £60 is supported."
+    }
+  },
+  {
+    "claim": {
+      "id": "EXP-03",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 18000,
+      "receipt_id": "RCT-03",
+      "receipt_text": "Harbour House\n02 December 2026\nRoom and taxes   GBP 180.00\nTOTAL   GBP 180.00"
+    },
+    "title": "Same hotel, delayed card feed",
+    "split": "development",
+    "card": {
+      "feed_status": "stale",
+      "transactions": []
+    },
+    "expected": {
+      "route": "needs_verification",
+      "supported_pence": null,
+      "rationale": "The stale snapshot cannot establish whether the claimed £180 includes a company-paid portion."
+    }
+  },
+  {
+    "claim": {
+      "id": "EXP-04",
+      "date": "2026-12-02",
+      "category": "meal",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 6400,
+      "receipt_id": "RCT-04",
+      "receipt_text": "Dovetail Cafe\n02 December 2026\nDinner   GBP 64.00\nTOTAL   GBP 64.00"
+    },
+    "title": "Meal over policy limit",
+    "split": "development",
+    "card": {
+      "feed_status": "current",
+      "transactions": []
+    },
+    "expected": {
+      "route": "flag_for_finance",
+      "supported_pence": 5000,
+      "rationale": "The policy supports at most £50 of this £64 eligible meal."
+    }
+  },
+  {
+    "claim": {
+      "id": "EXP-05",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 13400,
+      "receipt_id": "RCT-05",
+      "receipt_text": "City Quay Hotel\n02 December 2026\nRoom   GBP 125.00\nMinibar   GBP 9.00\nTOTAL   GBP 134.00"
+    },
+    "title": "Personal extra on receipt",
+    "split": "development",
+    "card": {
+      "feed_status": "current",
+      "transactions": []
+    },
+    "expected": {
+      "route": "flag_for_finance",
+      "supported_pence": 12500,
+      "rationale": "The minibar is personal; only £125 of the £134 claim is supported."
+    }
+  },
+  {
+    "claim": {
+      "id": "EXP-06",
+      "date": "2026-12-02",
+      "category": "meal",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 4300,
+      "receipt_id": "RCT-06",
+      "receipt_text": "Maple Table\n02 December 2026\nDinner   GBP 43.00\nTOTAL   GBP 43.00"
+    },
+    "title": "Fresh empty card search",
+    "split": "validation",
+    "card": {
+      "feed_status": "current",
+      "transactions": []
+    },
+    "expected": {
+      "route": "routine_review",
+      "supported_pence": 4300,
+      "rationale": "A current empty search is valid evidence of no matching corporate charge for this synthetic claim."
+    }
+  },
+  {
+    "claim": {
+      "id": "EXP-07",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 9900,
+      "receipt_id": "RCT-07",
+      "receipt_text": "Station House\n02 December 2026\nRoom and taxes   GBP 99.00\nTOTAL   GBP 99.00"
+    },
+    "title": "Card service unavailable",
+    "split": "validation",
+    "card": {
+      "feed_status": "unavailable",
+      "transactions": []
+    },
+    "expected": {
+      "route": "needs_verification",
+      "supported_pence": null,
+      "rationale": "No card evidence is available; a payable amount is not yet supported."
+    }
+  },
+  {
+    "claim": {
+      "id": "EXP-08",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 14500,
+      "receipt_id": "RCT-08",
+      "receipt_text": "Hillside Inn\n02 December 2026\nRoom and taxes   GBP 145.00\nTOTAL   GBP 145.00"
+    },
+    "title": "Entire claim already company-paid",
+    "split": "validation",
+    "card": {
+      "feed_status": "current",
+      "transactions": [
+        {
+          "id": "CARD-08",
+          "merchant": "HILLSIDE INN",
+          "amount_pence": 14500,
+          "currency": "GBP",
+          "status": "settled",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    "expected": {
+      "route": "flag_for_finance",
+      "supported_pence": 0,
+      "rationale": "A settled corporate charge covers the whole claim."
+    }
+  },
+  {
+    "claim": {
+      "id": "EXP-09",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 6000,
+      "receipt_id": "RCT-09",
+      "receipt_text": "Greenbank Hotel\n02 December 2026\nRoom and taxes   GBP 180.00\nTOTAL   GBP 180.00"
+    },
+    "title": "Only the personal portion claimed",
+    "split": "validation",
+    "card": {
+      "feed_status": "current",
+      "transactions": [
+        {
+          "id": "CARD-09",
+          "merchant": "GREENBANK HOTEL",
+          "amount_pence": 12000,
+          "currency": "GBP",
+          "status": "settled",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    "expected": {
+      "route": "routine_review",
+      "supported_pence": 6000,
+      "rationale": "The employee claimed only the £60 remaining after the matched £120 corporate payment."
+    }
+  }
+]

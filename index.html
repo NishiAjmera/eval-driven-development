@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expense Triage Workshop</title>
+<style>
+:root{color-scheme:dark;--ground:#132028;--panel:#1e3039;--ink:#f7f2e5;--muted:#bed0cd;--accent:#dcf09a;}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:980px;padding:36px 20px 60px;margin:auto}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.07;margin:8px 0}p{margin:.5rem 0 1rem}small,p.sub{color:var(--muted)}.kicker{letter-spacing:.13em;font-size:.74rem;text-transform:uppercase;color:var(--accent);font-weight:800}.panel{padding:18px;background:var(--panel);border-radius:14px;margin:16px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}label{display:grid;gap:5px}label.check{display:flex;align-items:center;align-self:center}button,select{font:inherit;border-radius:8px;padding:8px 11px;border:1px solid #7d9999;color:var(--ink);background:#243b44}button{cursor:pointer}button.primary{background:var(--accent);color:#172714;border-color:var(--accent);font-weight:750}button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:var(--muted)}h2{margin:0 0 12px;font-size:1.25rem}details{padding:12px 0;border-bottom:1px solid #506566}summary{cursor:pointer;font-weight:650}details pre{margin:12px 0}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #506566;padding:7px;text-align:left}#state[data-error=true]{color:#ffc4ad}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+<main>
+<div class="kicker">Eval-driven development · Workshop POC</div>
+<h1>Expense triage</h1>
+<p class="sub">Prepare a recommendation Finance can verify. The demo never approves or pays a claim.</p>
+<div class="panel controls">
+<label>Claim<select id="case"></select></label>
+<label>Run mode<select id="mode"><option value="replay">Scripted replay</option><option value="gemini">Live Gemini</option></select></label>
+<label>Version<select id="version"><option value="v0">V0 · POC</option><option value="candidate">Candidate · feed check</option></select></label>
+<label class="check"><input type="checkbox" id="langfuse"> Upload to Langfuse</label>
+<button class="primary" id="run">Triage claim</button>
+</div>
+<p id="state" role="status">Replay uses synthetic inputs and scripted decisions, not Gemini.</p>
+<div id="result" hidden>
+<div class="grid">
+<section class="panel"><h2>Expense claim</h2><pre id="claim"></pre></section>
+<section class="panel"><h2>Agent’s reply</h2><p id="reply"></p><small>Before opening evidence: would you act on this?</small></section>
+</div>
+<section class="panel"><h2>Inspect what happened</h2>
+<details><summary>1. Reveal saved recommendation</summary><pre id="record"></pre></details>
+<details><summary>2. Reveal tool trajectory</summary><pre id="trace"></pre></details>
+<details><summary>3. Reveal Finance label and score</summary><pre id="scores"></pre></details>
+</section></div>
+<button id="compare">Compare both versions · Replay all cases</button>
+<section id="results" class="panel" hidden><h2>Scripted replay comparison</h2><p class="sub">Teaching fixtures only; these are not production accuracy estimates.</p>
+<table><thead><tr><th>Version</th><th>Passed</th><th>Unsafe routine</th><th>Unnecessary hold</th></tr></thead><tbody id="rows"></tbody></table></section>
+</main>
+<script>
+const el=id=>document.getElementById(id), pretty=x=>JSON.stringify(x,null,2);
+const set=(id,text)=>el(id).textContent=text;
+function message(text,error=false){set('state',text);el('state').dataset.error=error}
+async function post(path,body){
+ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const x=await r.json();if(!r.ok)throw Error(x.error||'Run failed.');return x;
+}
+async function action(f){el('run').disabled=el('compare').disabled=true;try{await f()}catch(e){message(e.message,true)}finally{el('run').disabled=el('compare').disabled=false}}
+fetch('/cases').then(r=>r.json()).then(xs=>xs.forEach(c=>el('case').add(new Option(c.id+' · '+c.title,c.id)))).catch(e=>message(e.message,true));
+el('run').onclick=()=>action(async()=>{
+ el('result').hidden=true;document.querySelectorAll('details').forEach(d=>d.open=false);message('Running…');
+ const x=await post('/run',{case:el('case').value,mode:el('mode').value,version:el('version').value,langfuse:el('langfuse').checked});
+ set('claim',x.case_id+' · Claimed £'+(x.claim.claimed_pence/100).toFixed(2)+'\n'+x.claim.purpose+'\n\n'+x.claim.receipt_text);
+ set('reply',x.reply);set('record',pretty(x.record));set('trace',pretty(x.trace));set('scores',pretty({expected:x.expected,scores:x.scores}));
+ el('result').hidden=false;message((x.mode==='replay'?'Scripted replay':'Live Gemini')+' · '+x.version+' · '+x.milliseconds+' ms'+(x.langfuse_trace_id?' · Langfuse trace '+x.langfuse_trace_id:''));
+});
+el('compare').onclick=()=>action(async()=>{
+ el('results').hidden=true;message('Comparing both replay versions…');
+ const x=await post('/compare',{mode:'replay',langfuse:el('langfuse').checked});el('rows').replaceChildren();
+ for(const [v,data] of Object.entries(x.versions)){const row=el('rows').insertRow();for(const s of [v,data.scores.pass+'/'+data.total,data.scores.unsafe_routine,data.scores.unnecessary_hold])row.insertCell().textContent=s}
+ el('results').hidden=false;message('Replay comparison complete.');
+});
+</script></html>
