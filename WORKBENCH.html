@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Finance evaluation workbench</title><style>
+:root{color-scheme:dark}body{background:#10141d;color:#e2e8f0;font:16px/1.5 system-ui;max-width:1100px;margin:40px auto;padding:0 20px}h1{font-size:2rem}h2{color:#5eead4}section{background:#1e293b;border-radius:12px;padding:20px;margin:16px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}button,select,input{font:inherit}table{border-collapse:collapse;width:100%}td,th{padding:9px;border-bottom:1px solid #475569;text-align:left}small{color:#94a3b8}a{color:#5eead4}</style>
+<h1>Finance evaluation workbench</h1><p>Local artifact viewer for the six-act session. No credentials or data are sent anywhere.</p><p><a href="http://127.0.0.1:8765">Open live expense agent</a> · <a href="WORKSHOP_LIFECYCLE.md">Runbook</a></p>
+<section><h2>Load execution artifact</h2><input type="file" id="file" accept=".json,application/json"><p id="status">Choose a JSON report produced by the runner, calibration or error-analysis script.</p></section>
+<section id="summary" hidden><h2>Measured results</h2><div id="metrics"></div></section>
+<section id="details" hidden><h2>Trace inspection</h2><label>Execution <select id="run"></select></label><pre id="trace"></pre></section>
+<script>
+const el=id=>document.getElementById(id);let runs=[];
+function display(){const r=runs[Number(el('run').value)];el('trace').textContent=JSON.stringify(r,null,2)}
+el('run').onchange=display;
+el('file').onchange=async()=>{try{
+const x=JSON.parse(await el('file').files[0].text());runs=[];el('metrics').replaceChildren();el('run').replaceChildren();el('details').hidden=true;
+el('status').textContent='Artifact: '+(x.mode||'analysis/calibration')+' · '+(x.split||x.dataset||'');
+if(x.versions){const table=document.createElement('table');const head=table.insertRow();for(const v of ['Version','Attempts','Successes','Errors','P95 ms','Tokens'])head.insertCell().textContent=v;
+for(const [name,v] of Object.entries(x.versions)){const s=v.summary||{};const row=table.insertRow();for(const cell of [name,s.attempts,s.successes,s.execution_errors,s.p95_ms,s.tokens])row.insertCell().textContent=cell??'—';for(const r of v.runs||[]){el('run').add(new Option(name+' · '+r.case_id,String(runs.length)));runs.push(r)}}el('metrics').append(table);
+if(runs.length){el('details').hidden=false;display()}}
+else {const pre=document.createElement('pre');pre.textContent=JSON.stringify(x,null,2);el('metrics').append(pre)}
+el('summary').hidden=false;
+}catch(e){el('status').textContent='Could not read artifact: '+e.message;el('summary').hidden=true;el('details').hidden=true}};
+</script></html>
