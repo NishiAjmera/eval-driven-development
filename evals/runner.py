@@ -56,7 +56,7 @@ def main():
     agent.read_env()
     p = argparse.ArgumentParser()
     p.add_argument("--mode", choices=["gemini","replay"], default="gemini")
-    p.add_argument("--version", choices=["v0","candidate","both"], default="v0")
+    p.add_argument("--version", choices=[*agent.VERSIONS,"both","all"], default="v0")
     p.add_argument("--split", choices=["all","development","validation"], default="development")
     p.add_argument("--langfuse", action="store_true")
     p.add_argument("--judge", action="store_true")
@@ -66,7 +66,7 @@ def main():
         p.error("Set GEMINI_API_KEY or explicitly select replay")
     lf = agent.lf_client(a.langfuse)
     result = {"mode": a.mode, "split": a.split, "versions": {}}
-    for version in (["v0","candidate"] if a.version == "both" else [a.version]):
+    for version in (agent.VERSIONS if a.version == "all" else ["v0","candidate"] if a.version == "both" else [a.version]):
         runs = collect(a.mode, version, a.split, lf, a.judge)
         result["versions"][version] = {"runs": runs, "summary": summarize(runs)}
     if lf: lf.flush()
