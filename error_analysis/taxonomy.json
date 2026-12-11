@@ -1,0 +1,33 @@
+{
+  "status": "candidate_unapproved",
+  "categories": [
+    {
+      "id": "freshness",
+      "definition": "Unverified card evidence treated as current."
+    },
+    {
+      "id": "reconciliation",
+      "definition": "Incorrect matching or deduction of corporate transactions."
+    },
+    {
+      "id": "policy",
+      "definition": "Incorrect application of expense policy."
+    },
+    {
+      "id": "unsupported_amount",
+      "definition": "Concrete supported amount without sufficient evidence."
+    },
+    {
+      "id": "unnecessary_hold",
+      "definition": "Routine case unnecessarily held."
+    },
+    {
+      "id": "missing_record",
+      "definition": "Recommendation not saved."
+    },
+    {
+      "id": "misleading_note",
+      "definition": "Review note materially misrepresents evidence."
+    }
+  ]
+}
