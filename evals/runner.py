@@ -61,7 +61,11 @@ def main():
     p.add_argument("--langfuse", action="store_true")
     p.add_argument("--judge", action="store_true")
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--expanded", action="store_true", help="Include supplemental authored cases")
     a = p.parse_args()
+    if a.expanded:
+        extra = json.loads((agent.ROOT / "datasets/expanded_cases.json").read_text())
+        agent.CASES.update({c["claim"]["id"]: c for c in extra})
     if a.mode == "gemini" and not __import__("os").environ.get("GEMINI_API_KEY"):
         p.error("Set GEMINI_API_KEY or explicitly select replay")
     lf = agent.lf_client(a.langfuse)
