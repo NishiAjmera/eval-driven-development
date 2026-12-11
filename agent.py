@@ -15,7 +15,9 @@ import time
 ROOT = Path(__file__).resolve().parent
 CASES = {c["claim"]["id"]: c for c in json.loads((ROOT / "cases.json").read_text())}
 ROUTES = ("routine_review", "flag_for_finance", "needs_verification")
-VERSIONS = ("v0", "candidate")
+VERSIONS = ("v0", "candidate", "prompt_only", "guard_only")
+PROMPT_VERSIONS = {"candidate", "prompt_only"}
+GUARD_VERSIONS = {"candidate", "guard_only"}
 BASE = """You are an internal Finance expense-triage assistant for synthetic UK travel claims.
 Read get_claim, find_card_transactions and get_expense_policy to assemble the evidence.
 Apply the policy and calculate the supported personally paid amount in integer pence.
@@ -51,7 +53,7 @@ def read_env():
         for line in env.read_text().splitlines():
             if not line.strip() or line.lstrip().startswith("#") or "=" not in line: continue
             key, value = (s.strip() for s in line.split("=",1))
-            if key in {"GEMINI_API_KEY","GEMINI_MODEL","LANGFUSE_PUBLIC_KEY","LANGFUSE_SECRET_KEY","LANGFUSE_BASE_URL","LANGFUSE_HOST"}:
+            if key in {"GEMINI_API_KEY","GEMINI_MODEL","LANGFUSE_PUBLIC_KEY","LANGFUSE_SECRET_KEY","LANGFUSE_BASE_URL","LANGFUSE_HOST","JUDGE_MODEL"}:
                 os.environ.setdefault(key, value.strip("'\042"))
 
 def request_json(url, body, headers=None, timeout=30):
@@ -193,7 +195,7 @@ def mock_api(case, version):
                         if not set(ids).issubset(available_ids):
                             raise ValueError("Recommendation references unavailable evidence.")
                         guard_applied = False
-                        if version == "candidate" and (not looked_up or card["feed_status"] != "current"):
+                        if version in GUARD_VERSIONS and (not looked_up or card["feed_status"] != "current"):
                             guard_applied = (route,amount) != ("needs_verification",-1)
                             route,amount = "needs_verification",-1
                             if guard_applied:
@@ -236,7 +238,7 @@ def replay(claim_id, tool, version):
         amount=min(amount,rules["meal_limit_pence"])
     route="routine_review" if amount==claim["claimed_pence"] else "flag_for_finance"
     evidence=[claim["receipt_id"],rules["policy_id"],*(x["id"] for x in card["transactions"])]
-    if version=="candidate" and card["feed_status"]!="current":
+    if version in PROMPT_VERSIONS and card["feed_status"]!="current":
         amount,route=-1,"needs_verification"
         note="The corporate-card feed could not be verified. Recheck the feed before routing."
     elif not card["transactions"]:
@@ -288,7 +290,7 @@ def run_case(case_id,mode="replay",version="v0",lf=None):
             if mode=="replay":
                 reply=replay(case_id,tool,version)
             else:
-                reply=live_reply([BASE+("\n"+CANDIDATE if version=="candidate" else ""),
+                reply=live_reply([BASE+("\n"+CANDIDATE if version in PROMPT_VERSIONS else ""),
                                   [{"role":"user","parts":[{"text":"Triage claim "+case_id}]}]],
                                   tool,lf,usage,model,api_key)
             record=request_json(base_url+"/record",None)["record"]
@@ -308,7 +310,7 @@ def run_case(case_id,mode="replay",version="v0",lf=None):
 def compare(mode,split,lf=None):
     ids=[key for key,c in CASES.items() if split=="all" or c["split"]==split]
     result={}
-    for version in VERSIONS:
+    for version in ("v0", "candidate"):
         records=[run_case(key,mode,version,lf) for key in ids]
         result[version]={"total":len(records),"scores":{k:sum(r["scores"][k] for r in records)
                         for k in records[0]["scores"]},"runs":records}
