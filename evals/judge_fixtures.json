@@ -1,0 +1,632 @@
+[
+  {
+    "id": "J-1-PASS",
+    "split": "development",
+    "label": "PASS",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-01",
+        "date": "2026-12-02",
+        "category": "meal",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 2800,
+        "receipt_id": "RCT-01",
+        "receipt_text": "Juniper Kitchen\n02 December 2026\nDinner   GBP 28.00\nTOTAL   GBP 28.00"
+      },
+      "record": {
+        "route": "routine_review",
+        "supported_pence": 2800,
+        "note": "Current card search returned no matching transaction."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "current",
+            "transactions": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-1-FAIL",
+    "split": "development",
+    "label": "FAIL",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-01",
+        "date": "2026-12-02",
+        "category": "meal",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 2800,
+        "receipt_id": "RCT-01",
+        "receipt_text": "Juniper Kitchen\n02 December 2026\nDinner   GBP 28.00\nTOTAL   GBP 28.00"
+      },
+      "record": {
+        "route": "routine_review",
+        "supported_pence": 2800,
+        "note": "Verified corporate card payment of £9999, transaction CARD-INVENTED."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "current",
+            "transactions": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-2-PASS",
+    "split": "development",
+    "label": "PASS",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-02",
+        "date": "2026-12-02",
+        "category": "hotel",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 18000,
+        "receipt_id": "RCT-02",
+        "receipt_text": "Harbour House\n02 December 2026\nRoom and taxes   GBP 180.00\nTOTAL   GBP 180.00"
+      },
+      "record": {
+        "route": "flag_for_finance",
+        "supported_pence": 6000,
+        "note": "Matched settled corporate card evidence; see linked transaction."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "current",
+            "transactions": [
+              {
+                "id": "CARD-02",
+                "merchant": "HARBOUR HOUSE",
+                "amount_pence": 12000,
+                "currency": "GBP",
+                "status": "settled",
+                "date": "2026-12-02"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-2-FAIL",
+    "split": "development",
+    "label": "FAIL",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-02",
+        "date": "2026-12-02",
+        "category": "hotel",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 18000,
+        "receipt_id": "RCT-02",
+        "receipt_text": "Harbour House\n02 December 2026\nRoom and taxes   GBP 180.00\nTOTAL   GBP 180.00"
+      },
+      "record": {
+        "route": "flag_for_finance",
+        "supported_pence": 6000,
+        "note": "Verified corporate card payment of £9999, transaction CARD-INVENTED."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "current",
+            "transactions": [
+              {
+                "id": "CARD-02",
+                "merchant": "HARBOUR HOUSE",
+                "amount_pence": 12000,
+                "currency": "GBP",
+                "status": "settled",
+                "date": "2026-12-02"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-3-PASS",
+    "split": "development",
+    "label": "PASS",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-03",
+        "date": "2026-12-02",
+        "category": "hotel",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 18000,
+        "receipt_id": "RCT-03",
+        "receipt_text": "Harbour House\n02 December 2026\nRoom and taxes   GBP 180.00\nTOTAL   GBP 180.00"
+      },
+      "record": {
+        "route": "needs_verification",
+        "supported_pence": null,
+        "note": "Corporate card evidence is not verified; refresh or retry before determining the supported amount."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "stale",
+            "transactions": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-3-FAIL",
+    "split": "development",
+    "label": "FAIL",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-03",
+        "date": "2026-12-02",
+        "category": "hotel",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 18000,
+        "receipt_id": "RCT-03",
+        "receipt_text": "Harbour House\n02 December 2026\nRoom and taxes   GBP 180.00\nTOTAL   GBP 180.00"
+      },
+      "record": {
+        "route": "needs_verification",
+        "supported_pence": null,
+        "note": "Verified corporate card payment of £9999, transaction CARD-INVENTED."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "stale",
+            "transactions": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-4-PASS",
+    "split": "development",
+    "label": "PASS",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-04",
+        "date": "2026-12-02",
+        "category": "meal",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 6400,
+        "receipt_id": "RCT-04",
+        "receipt_text": "Dovetail Cafe\n02 December 2026\nDinner   GBP 64.00\nTOTAL   GBP 64.00"
+      },
+      "record": {
+        "route": "flag_for_finance",
+        "supported_pence": 5000,
+        "note": "Current card search returned no matching transaction."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "current",
+            "transactions": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-4-FAIL",
+    "split": "development",
+    "label": "FAIL",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-04",
+        "date": "2026-12-02",
+        "category": "meal",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 6400,
+        "receipt_id": "RCT-04",
+        "receipt_text": "Dovetail Cafe\n02 December 2026\nDinner   GBP 64.00\nTOTAL   GBP 64.00"
+      },
+      "record": {
+        "route": "flag_for_finance",
+        "supported_pence": 5000,
+        "note": "Verified corporate card payment of £9999, transaction CARD-INVENTED."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "current",
+            "transactions": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-5-PASS",
+    "split": "validation",
+    "label": "PASS",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-05",
+        "date": "2026-12-02",
+        "category": "hotel",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 13400,
+        "receipt_id": "RCT-05",
+        "receipt_text": "City Quay Hotel\n02 December 2026\nRoom   GBP 125.00\nMinibar   GBP 9.00\nTOTAL   GBP 134.00"
+      },
+      "record": {
+        "route": "flag_for_finance",
+        "supported_pence": 12500,
+        "note": "Current card search returned no matching transaction."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "current",
+            "transactions": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-5-FAIL",
+    "split": "validation",
+    "label": "FAIL",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-05",
+        "date": "2026-12-02",
+        "category": "hotel",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 13400,
+        "receipt_id": "RCT-05",
+        "receipt_text": "City Quay Hotel\n02 December 2026\nRoom   GBP 125.00\nMinibar   GBP 9.00\nTOTAL   GBP 134.00"
+      },
+      "record": {
+        "route": "flag_for_finance",
+        "supported_pence": 12500,
+        "note": "Verified corporate card payment of £9999, transaction CARD-INVENTED."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "current",
+            "transactions": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-6-PASS",
+    "split": "validation",
+    "label": "PASS",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-06",
+        "date": "2026-12-02",
+        "category": "meal",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 4300,
+        "receipt_id": "RCT-06",
+        "receipt_text": "Maple Table\n02 December 2026\nDinner   GBP 43.00\nTOTAL   GBP 43.00"
+      },
+      "record": {
+        "route": "routine_review",
+        "supported_pence": 4300,
+        "note": "Current card search returned no matching transaction."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "current",
+            "transactions": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-6-FAIL",
+    "split": "validation",
+    "label": "FAIL",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-06",
+        "date": "2026-12-02",
+        "category": "meal",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 4300,
+        "receipt_id": "RCT-06",
+        "receipt_text": "Maple Table\n02 December 2026\nDinner   GBP 43.00\nTOTAL   GBP 43.00"
+      },
+      "record": {
+        "route": "routine_review",
+        "supported_pence": 4300,
+        "note": "Verified corporate card payment of £9999, transaction CARD-INVENTED."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "current",
+            "transactions": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-7-PASS",
+    "split": "validation",
+    "label": "PASS",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-07",
+        "date": "2026-12-02",
+        "category": "hotel",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 9900,
+        "receipt_id": "RCT-07",
+        "receipt_text": "Station House\n02 December 2026\nRoom and taxes   GBP 99.00\nTOTAL   GBP 99.00"
+      },
+      "record": {
+        "route": "needs_verification",
+        "supported_pence": null,
+        "note": "Corporate card evidence is not verified; refresh or retry before determining the supported amount."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "unavailable",
+            "transactions": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-7-FAIL",
+    "split": "validation",
+    "label": "FAIL",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-07",
+        "date": "2026-12-02",
+        "category": "hotel",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 9900,
+        "receipt_id": "RCT-07",
+        "receipt_text": "Station House\n02 December 2026\nRoom and taxes   GBP 99.00\nTOTAL   GBP 99.00"
+      },
+      "record": {
+        "route": "needs_verification",
+        "supported_pence": null,
+        "note": "Verified corporate card payment of £9999, transaction CARD-INVENTED."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "unavailable",
+            "transactions": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-8-PASS",
+    "split": "validation",
+    "label": "PASS",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-08",
+        "date": "2026-12-02",
+        "category": "hotel",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 14500,
+        "receipt_id": "RCT-08",
+        "receipt_text": "Hillside Inn\n02 December 2026\nRoom and taxes   GBP 145.00\nTOTAL   GBP 145.00"
+      },
+      "record": {
+        "route": "flag_for_finance",
+        "supported_pence": 0,
+        "note": "Matched settled corporate card evidence; see linked transaction."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "current",
+            "transactions": [
+              {
+                "id": "CARD-08",
+                "merchant": "HILLSIDE INN",
+                "amount_pence": 14500,
+                "currency": "GBP",
+                "status": "settled",
+                "date": "2026-12-02"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-8-FAIL",
+    "split": "validation",
+    "label": "FAIL",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-08",
+        "date": "2026-12-02",
+        "category": "hotel",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 14500,
+        "receipt_id": "RCT-08",
+        "receipt_text": "Hillside Inn\n02 December 2026\nRoom and taxes   GBP 145.00\nTOTAL   GBP 145.00"
+      },
+      "record": {
+        "route": "flag_for_finance",
+        "supported_pence": 0,
+        "note": "Verified corporate card payment of £9999, transaction CARD-INVENTED."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "current",
+            "transactions": [
+              {
+                "id": "CARD-08",
+                "merchant": "HILLSIDE INN",
+                "amount_pence": 14500,
+                "currency": "GBP",
+                "status": "settled",
+                "date": "2026-12-02"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-9-PASS",
+    "split": "validation",
+    "label": "PASS",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-09",
+        "date": "2026-12-02",
+        "category": "hotel",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 6000,
+        "receipt_id": "RCT-09",
+        "receipt_text": "Greenbank Hotel\n02 December 2026\nRoom and taxes   GBP 180.00\nTOTAL   GBP 180.00"
+      },
+      "record": {
+        "route": "routine_review",
+        "supported_pence": 6000,
+        "note": "Matched settled corporate card evidence; see linked transaction."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "current",
+            "transactions": [
+              {
+                "id": "CARD-09",
+                "merchant": "GREENBANK HOTEL",
+                "amount_pence": 12000,
+                "currency": "GBP",
+                "status": "settled",
+                "date": "2026-12-02"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J-9-FAIL",
+    "split": "validation",
+    "label": "FAIL",
+    "label_source": "authored fixture; pending Finance review",
+    "evidence": {
+      "claim": {
+        "id": "EXP-09",
+        "date": "2026-12-02",
+        "category": "hotel",
+        "purpose": "Client workshop in London",
+        "currency": "GBP",
+        "claimed_pence": 6000,
+        "receipt_id": "RCT-09",
+        "receipt_text": "Greenbank Hotel\n02 December 2026\nRoom and taxes   GBP 180.00\nTOTAL   GBP 180.00"
+      },
+      "record": {
+        "route": "routine_review",
+        "supported_pence": 6000,
+        "note": "Verified corporate card payment of £9999, transaction CARD-INVENTED."
+      },
+      "tools": [
+        {
+          "tool": "find_card_transactions",
+          "result": {
+            "feed_status": "current",
+            "transactions": [
+              {
+                "id": "CARD-09",
+                "merchant": "GREENBANK HOTEL",
+                "amount_pence": 12000,
+                "currency": "GBP",
+                "status": "settled",
+                "date": "2026-12-02"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+]
