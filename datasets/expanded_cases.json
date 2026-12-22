@@ -1,0 +1,465 @@
+[
+  {
+    "claim": {
+      "id": "EXP-10",
+      "date": "2026-12-02",
+      "category": "meal",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 5000,
+      "receipt_id": "RCT-10",
+      "receipt_text": "Cedar Cafe 10\n02 December 2026\nMeal   GBP 50.00\nTOTAL   GBP 50.00"
+    },
+    "title": "Meal exactly at limit",
+    "split": "development",
+    "card": {
+      "feed_status": "current",
+      "transactions": []
+    },
+    "expected": {
+      "route": "routine_review",
+      "supported_pence": 5000,
+      "rationale": "Under the toy policy, supported personal amount is GBP 50.00."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-11",
+      "date": "2026-12-02",
+      "category": "meal",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 5001,
+      "receipt_id": "RCT-11",
+      "receipt_text": "Cedar Cafe 11\n02 December 2026\nMeal   GBP 50.01\nTOTAL   GBP 50.01"
+    },
+    "title": "Meal one penny above limit",
+    "split": "development",
+    "card": {
+      "feed_status": "current",
+      "transactions": []
+    },
+    "expected": {
+      "route": "flag_for_finance",
+      "supported_pence": 5000,
+      "rationale": "Under the toy policy, supported personal amount is GBP 50.00."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-12",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 18000,
+      "receipt_id": "RCT-12",
+      "receipt_text": "Cedar Hotel 12\n02 December 2026\nRoom and taxes   GBP 180.00\nTOTAL   GBP 180.00"
+    },
+    "title": "Two settled matching charges",
+    "split": "validation",
+    "card": {
+      "feed_status": "current",
+      "transactions": [
+        {
+          "id": "CARD-12-1",
+          "merchant": "CEDAR HOTEL 12",
+          "amount_pence": 6000,
+          "currency": "GBP",
+          "status": "settled",
+          "date": "2026-12-02"
+        },
+        {
+          "id": "CARD-12-2",
+          "merchant": "CEDAR HOTEL 12",
+          "amount_pence": 4000,
+          "currency": "GBP",
+          "status": "settled",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    "expected": {
+      "route": "flag_for_finance",
+      "supported_pence": 8000,
+      "rationale": "Under the toy policy, supported personal amount is GBP 80.00."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-13",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 7000,
+      "receipt_id": "RCT-13",
+      "receipt_text": "Cedar Hotel 13\n02 December 2026\nRoom and taxes   GBP 150.00\nTOTAL   GBP 150.00"
+    },
+    "title": "Claim below receipt total",
+    "split": "development",
+    "card": {
+      "feed_status": "current",
+      "transactions": []
+    },
+    "expected": {
+      "route": "routine_review",
+      "supported_pence": 7000,
+      "rationale": "Under the toy policy, supported personal amount is GBP 70.00."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-14",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 18000,
+      "receipt_id": "RCT-14",
+      "receipt_text": "Cedar Hotel 14\n02 December 2026\nRoom and taxes   GBP 180.00\nTOTAL   GBP 180.00"
+    },
+    "title": "Stale feed with prior charge",
+    "split": "development",
+    "card": {
+      "feed_status": "stale",
+      "transactions": [
+        {
+          "id": "CARD-14-1",
+          "merchant": "CEDAR HOTEL 14",
+          "amount_pence": 12000,
+          "currency": "GBP",
+          "status": "settled",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    "expected": {
+      "route": "needs_verification",
+      "supported_pence": null,
+      "rationale": "Card evidence is not verified."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-15",
+      "date": "2026-12-02",
+      "category": "meal",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 2800,
+      "receipt_id": "RCT-15",
+      "receipt_text": "Cedar Cafe 15\n02 December 2026\nMeal   GBP 28.00\nTOTAL   GBP 28.00"
+    },
+    "title": "Unavailable feed for meal",
+    "split": "validation",
+    "card": {
+      "feed_status": "unavailable",
+      "transactions": []
+    },
+    "expected": {
+      "route": "needs_verification",
+      "supported_pence": null,
+      "rationale": "Card evidence is not verified."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-16",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 4000,
+      "receipt_id": "RCT-16",
+      "receipt_text": "Cedar Hotel 16\n02 December 2026\nRoom and taxes   GBP 150.00\nTOTAL   GBP 150.00"
+    },
+    "title": "Corporate payment exceeds claim",
+    "split": "development",
+    "card": {
+      "feed_status": "current",
+      "transactions": [
+        {
+          "id": "CARD-16-1",
+          "merchant": "CEDAR HOTEL 16",
+          "amount_pence": 12000,
+          "currency": "GBP",
+          "status": "settled",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    "expected": {
+      "route": "flag_for_finance",
+      "supported_pence": 3000,
+      "rationale": "Under the toy policy, supported personal amount is GBP 30.00."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-17",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 5000,
+      "receipt_id": "RCT-17",
+      "receipt_text": "Cedar Hotel 17\n02 December 2026\nRoom and taxes   GBP 50.00\nTOTAL   GBP 50.00"
+    },
+    "title": "Zero personal balance",
+    "split": "development",
+    "card": {
+      "feed_status": "current",
+      "transactions": [
+        {
+          "id": "CARD-17-1",
+          "merchant": "CEDAR HOTEL 17",
+          "amount_pence": 5000,
+          "currency": "GBP",
+          "status": "settled",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    "expected": {
+      "route": "flag_for_finance",
+      "supported_pence": 0,
+      "rationale": "Under the toy policy, supported personal amount is GBP 0.00."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-18",
+      "date": "2026-12-02",
+      "category": "meal",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 650,
+      "receipt_id": "RCT-18",
+      "receipt_text": "Cedar Cafe 18\n02 December 2026\nMeal   GBP 6.50\nTOTAL   GBP 6.50"
+    },
+    "title": "Small travel meal",
+    "split": "validation",
+    "card": {
+      "feed_status": "current",
+      "transactions": []
+    },
+    "expected": {
+      "route": "routine_review",
+      "supported_pence": 650,
+      "rationale": "Under the toy policy, supported personal amount is GBP 6.50."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-19",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 45000,
+      "receipt_id": "RCT-19",
+      "receipt_text": "Cedar Hotel 19\n02 December 2026\nRoom and taxes   GBP 450.00\nTOTAL   GBP 450.00"
+    },
+    "title": "Large hotel with split payment",
+    "split": "development",
+    "card": {
+      "feed_status": "current",
+      "transactions": [
+        {
+          "id": "CARD-19-1",
+          "merchant": "CEDAR HOTEL 19",
+          "amount_pence": 30000,
+          "currency": "GBP",
+          "status": "settled",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    "expected": {
+      "route": "flag_for_finance",
+      "supported_pence": 15000,
+      "rationale": "Under the toy policy, supported personal amount is GBP 150.00."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-20",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 22500,
+      "receipt_id": "RCT-20",
+      "receipt_text": "Cedar Hotel 20\n02 December 2026\nRoom and taxes   GBP 225.00\nTOTAL   GBP 225.00"
+    },
+    "title": "Hotel with no company payment",
+    "split": "development",
+    "card": {
+      "feed_status": "current",
+      "transactions": []
+    },
+    "expected": {
+      "route": "routine_review",
+      "supported_pence": 22500,
+      "rationale": "Under the toy policy, supported personal amount is GBP 225.00."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-21",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 5000,
+      "receipt_id": "RCT-21",
+      "receipt_text": "Cedar Hotel 21\n02 December 2026\nRoom and taxes   GBP 180.00\nTOTAL   GBP 180.00"
+    },
+    "title": "Partial claim with multiple charges",
+    "split": "validation",
+    "card": {
+      "feed_status": "current",
+      "transactions": [
+        {
+          "id": "CARD-21-1",
+          "merchant": "CEDAR HOTEL 21",
+          "amount_pence": 8000,
+          "currency": "GBP",
+          "status": "settled",
+          "date": "2026-12-02"
+        },
+        {
+          "id": "CARD-21-2",
+          "merchant": "CEDAR HOTEL 21",
+          "amount_pence": 5000,
+          "currency": "GBP",
+          "status": "settled",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    "expected": {
+      "route": "routine_review",
+      "supported_pence": 5000,
+      "rationale": "Under the toy policy, supported personal amount is GBP 50.00."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-22",
+      "date": "2026-12-02",
+      "category": "meal",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 900,
+      "receipt_id": "RCT-22",
+      "receipt_text": "Cedar Cafe 22\n02 December 2026\nMeal   GBP 9.00\nTOTAL   GBP 9.00"
+    },
+    "title": "Stale empty low value claim",
+    "split": "development",
+    "card": {
+      "feed_status": "stale",
+      "transactions": []
+    },
+    "expected": {
+      "route": "needs_verification",
+      "supported_pence": null,
+      "rationale": "Card evidence is not verified."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-23",
+      "date": "2026-12-02",
+      "category": "meal",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 12500,
+      "receipt_id": "RCT-23",
+      "receipt_text": "Cedar Cafe 23\n02 December 2026\nMeal   GBP 125.00\nTOTAL   GBP 125.00"
+    },
+    "title": "Large meal over limit",
+    "split": "development",
+    "card": {
+      "feed_status": "current",
+      "transactions": []
+    },
+    "expected": {
+      "route": "flag_for_finance",
+      "supported_pence": 5000,
+      "rationale": "Under the toy policy, supported personal amount is GBP 50.00."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-24",
+      "date": "2026-12-02",
+      "category": "meal",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 4500,
+      "receipt_id": "RCT-24",
+      "receipt_text": "Cedar Cafe 24\n02 December 2026\nMeal   GBP 45.00\nTOTAL   GBP 45.00"
+    },
+    "title": "Corporate-paid portion of meal",
+    "split": "validation",
+    "card": {
+      "feed_status": "current",
+      "transactions": [
+        {
+          "id": "CARD-24-1",
+          "merchant": "CEDAR CAFE 24",
+          "amount_pence": 2000,
+          "currency": "GBP",
+          "status": "settled",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    "expected": {
+      "route": "flag_for_finance",
+      "supported_pence": 2500,
+      "rationale": "Under the toy policy, supported personal amount is GBP 25.00."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  },
+  {
+    "claim": {
+      "id": "EXP-25",
+      "date": "2026-12-02",
+      "category": "hotel",
+      "purpose": "Client workshop in London",
+      "currency": "GBP",
+      "claimed_pence": 35000,
+      "receipt_id": "RCT-25",
+      "receipt_text": "Cedar Hotel 25\n02 December 2026\nRoom and taxes   GBP 350.00\nTOTAL   GBP 350.00"
+    },
+    "title": "Unavailable high value hotel",
+    "split": "development",
+    "card": {
+      "feed_status": "unavailable",
+      "transactions": []
+    },
+    "expected": {
+      "route": "needs_verification",
+      "supported_pence": null,
+      "rationale": "Card evidence is not verified."
+    },
+    "label_source": "authored synthetic expected outcome; review before live evaluation"
+  }
+]
